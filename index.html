@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сервисный центр "Новое дело"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f97316;
+            cursor: pointer;
+        }
+
+        .nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 8px 0;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        .nav-btn:hover {
+            color: #f97316;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            min-height: calc(100vh - 150px);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 12px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-radius: 16px;
+            padding: 50px;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #f97316;
+        }
+
+        .btn-primary:hover {
+            background: #fff0e6;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .btn-orange {
+            background: #f97316;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        .btn-orange:hover {
+            background: #ea580c;
+        }
+
+        .btn-gray {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-gray:hover {
+            background: #cbd5e1;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f97316;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .clickable-row {
+            cursor: pointer;
+        }
+
+        .clickable-row:hover {
+            background: #fef9f0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-new { background: #dbeafe; color: #1e40af; }
+        .badge-diagnostic { background: #fef3c7; color: #b45309; }
+        .badge-repair { background: #e0e7ff; color: #3730a3; }
+        .badge-ready { background: #d1fae5; color: #065f46; }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px 25px;
+            text-align: center;
+            flex: 1;
+            min-width: 90px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f97316;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 2;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .filter-select {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .step.active {
+            background: #f97316;
+            color: white;
+        }
+
+        .step.completed {
+            background: #10b981;
+            color: white;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            width: 130px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: #333;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .history-item {
+            background: #f9fafb;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .history-date {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .history-status {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .footer {
+            background: white;
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 12px;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .hero { padding: 30px 20px; }
+            .hero h1 { font-size: 24px; }
+            .stats { gap: 8px; }
+            .stat-card { padding: 10px 12px; }
+            .stat-number { font-size: 20px; }
+            .detail-label { width: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo" onclick="showPage('home')">🔧 Новое дело</div>
+        <div class="nav">
+            <button class="nav-btn" onclick="showPage('home')">Главная</button>
+            <button class="nav-btn" onclick="showPage('order')">Создать заявку</button>
+            <button class="nav-btn" onclick="showPage('tracking')">Отследить статус</button>
+            <button class="nav-btn" onclick="showPage('admin')">Панель админа</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Ремонт техники — быстро и прозрачно</h1>
+            <p>Сервисный центр "Новое дело" — ремонт смартфонов, ноутбуков, телевизоров и бытовой техники</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showPage('order')">➕ Оставить заявку</button>
+                <button class="btn btn-outline" onclick="showPage('tracking')">🔍 Проверить статус</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Почему выбирают нас</h3>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>✅ Бесплатная диагностика при ремонте</li>
+                <li>✅ Прозрачный статус ремонта онлайн</li>
+                <li>✅ Гарантия до 12 месяцев</li>
+                <li>✅ Оригинальные запчасти</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Контакты</h3>
+            <p>📞 +7 (999) 123-45-67</p>
+            <p>📍 г. Москва, ул. Примерная, д. 10</p>
+            <p>⏰ Пн-Пт: 10:00-20:00, Сб: 11:00-18:00, Вс: выходной</p>
+        </div>
+    </div>
+    <div id="order" class="page">
+        <div class="card">
+            <h2>Создание заявки на ремонт</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Ваше имя *</label>
+                    <input type="text" id="clientName" placeholder="Иванов Иван Иванович">
+                </div>
+                <div class="form-group">
+                    <label>Телефон *</label>
+                    <input type="text" id="clientPhone" placeholder="+7 999 123-45-67">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="clientEmail" placeholder="example@mail.ru">
+                </div>
+                <div class="form-group">
+                    <label>Тип устройства</label>
+                    <select id="deviceType">
+                        <option>Смартфон</option>
+                        <option>Ноутбук</option>
+                        <option>Телевизор</option>
+                        <option>Бытовая техника</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Модель устройства</label>
+                    <input type="text" id="deviceModel" placeholder="iPhone 13, Samsung A52...">
+                </div>
+                <div class="form-group">
+                    <label>Описание проблемы</label>
+                    <textarea id="problemDesc" rows="4" placeholder="Опишите, что случилось"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="agreeCheck"> Я согласен на обработку персональных данных
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-orange">Отправить заявку</button>
+            </form>
+            <div id="orderMessage" class="message"></div>
+        </div>
+    </div>
+
+    <div id="tracking" class="page">
+        <div class="card">
+            <h2>Отслеживание статуса ремонта</h2>
+            <div class="form-group">
+                <label>Номер заявки</label>
+                <input type="text" id="trackNumber" placeholder="Например: SC-1001">
+                <button class="btn btn-primary" style="margin-top: 10px;" onclick="trackOrder()">Найти</button>
+            </div>
+            <div id="trackResult"></div>
+        </div>
+    </div>
+    <div id="admin" class="page">
+        <div class="card">
+            <h2>Панель администратора</h2>
+            
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number" id="statNew">0</div><div class="stat-label">Новые</div></div>
+                <div class="stat-card"><div class="stat-number" id="statDiagnostic">0</div><div class="stat-label">На диагностике</div></div>
+                <div class="stat-card"><div class="stat-number" id="statRepair">0</div><div class="stat-label">В ремонте</div></div>
+                <div class="stat-card"><div class="stat-number" id="statReady">0</div><div class="stat-label">Готовы</div></div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" class="search-input" placeholder="Поиск по номеру или телефону">
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">Все статусы</option>
+                    <option value="new">Новые</option>
+                    <option value="diagnostic">На диагностике</option>
+                    <option value="repair">В ремонте</option>
+                    <option value="ready">Готовы</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>№</th><th>Дата</th><th>Клиент</th><th>Телефон</th><th>Устройство</th><th>Статус</th><th>Мастер</th></tr></thead>
+                    <tbody id="ordersList"></tbody>
+                </table>
+            </div>
+
+            <div id="detailBlock" class="hidden" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <h3>Детали заявки</h3>
+                    <button class="btn btn-gray" onclick="closeDetail()">Закрыть</button>
+                </div>
+                <div id="detailContent"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    Сервисный центр "Новое дело"  Ремонт бытовой электроники
+</div>
+
+<script>
+    let orders = [
+        { id: "SC-1001", date: "20.03.2025", name: "Анна Смирнова", phone: "+7 999 111-22-33", device: "iPhone 13", problem: "Не включается", status: "diagnostic", master: "Дмитрий", price: 2500, diagnosticResult: "Замена аккумулятора", history: [
+            { date: "20.03 10:15", status: "Заявка создана" }, { date: "20.03 10:30", status: "На диагностике" }, { date: "21.03 14:20", status: "Диагностика выполнена" }] },
+        { id: "SC-1002", date: "21.03.2025", name: "Игорь Петров", phone: "+7 999 444-55-66", device: "Ноутбук Asus", problem: "Не заряжается", status: "repair", master: "Алексей", price: 3800, diagnosticResult: "Разъем питания", history: [
+            { date: "21.03 11:00", status: "Заявка создана" }, { date: "21.03 11:30", status: "На диагностике" }, { date: "22.03 10:00", status: "В ремонте" }] },
+        { id: "SC-1003", date: "22.03.2025", name: "Елена Васильева", phone: "+7 999 777-88-99", device: "Телевизор LG", problem: "Нет изображения", status: "new", master: "—", price: null, diagnosticResult: null, history: [
+            { date: "22.03 09:00", status: "Заявка создана" }] }
+    ];
+
+    function getBadgeClass(status) {
+        if (status === 'new') return 'badge-new';
+        if (status === 'diagnostic') return 'badge-diagnostic';
+        if (status === 'repair') return 'badge-repair';
+        return 'badge-ready';
+    }
+
+    function getStatusText(status) {
+        const map = { 'new': 'Новая', 'diagnostic': 'На диагностике', 'repair': 'В ремонте', 'ready': 'Готов' };
+        return map[status] || status;
+    }
+
+    function saveOrders() { localStorage.setItem('orders', JSON.stringify(orders)); }
+    function loadSaved() { const saved = localStorage.getItem('orders'); if (saved) orders = JSON.parse(saved); updateStats(); renderTable(); }
+
+    function updateStats() {
+        document.getElementById('statNew').innerText = orders.filter(o => o.status === 'new').length;
+        document.getElementById('statDiagnostic').innerText = orders.filter(o => o.status === 'diagnostic').length;
+        document.getElementById('statRepair').innerText = orders.filter(o => o.status === 'repair').length;
+        document.getElementById('statReady').innerText = orders.filter(o => o.status === 'ready').length;
+    }
+
+    function renderTable() {
+        const search = document.getElementById('searchInput')?.value.toLowerCase() || '';
+        const filter = document.getElementById('statusFilter')?.value || 'all';
+        let filtered = orders.filter(o => (o.id.toLowerCase().includes(search) || o.phone.includes(search)) && (filter === 'all' || o.status === filter));
+        const tbody = document.getElementById('ordersList');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        filtered.forEach(o => {
+            let row = tbody.insertRow();
+            row.className = 'clickable-row';
+            row.onclick = () => showDetail(o.id);
+            row.insertCell(0).innerText = o.id;
+            row.insertCell(1).innerText = o.date;
+            row.insertCell(2).innerText = o.name;
+            row.insertCell(3).innerText = o.phone;
+            row.insertCell(4).innerText = o.device;
+            row.insertCell(5).innerHTML = `<span class="badge ${getBadgeClass(o.status)}">${getStatusText(o.status)}</span>`;
+            row.insertCell(6).innerText = o.master;
+        });
+    }
+
+    function showDetail(id) {
+        let o = orders.find(x => x.id === id);
+        if (!o) return;
+        let actions = '';
+        if (o.status === 'new') actions = `<button class="btn btn-primary" onclick="updateStatus('${id}','diagnostic')">Начать диагностику</button>`;
+        else if (o.status === 'diagnostic') actions = `<button class="btn btn-primary" onclick="completeDiag('${id}')">Завершить диагностику</button>`;
+        else if (o.status === 'repair') actions = `<button class="btn btn-primary" onclick="updateStatus('${id}','ready')">Готов к выдаче</button>`;
+        
+        let historyHtml = '';
+        if (o.history) o.history.forEach(h => { historyHtml += `<div class="history-item"><div class="history-date">${h.date}</div><div class="history-status">${h.status}</div></div>`; });
+        
+        document.getElementById('detailContent').innerHTML = `
+            <div class="detail-row"><div class="detail-label">Номер:</div><div class="detail-value">${o.id}</div></div>
+            <div class="detail-row"><div class="detail-label">Дата:</div><div class="detail-value">${o.date}</div></div>
+            <div class="detail-row"><div class="detail-label">Клиент:</div><div class="detail-value">${o.name}</div></div>
+            <div class="detail-row"><div class="detail-label">Телефон:</div><div class="detail-value">${o.phone}</div></div>
+            <div class="detail-row"><div class="detail-label">Устройство:</div><div class="detail-value">${o.device}</div></div>
+            <div class="detail-row"><div class="detail-label">Проблема:</div><div class="detail-value">${o.problem}</div></div>
+            <div class="detail-row"><div class="detail-label">Статус:</div><div class="detail-value"><span class="badge ${getBadgeClass(o.status)}">${getStatusText(o.status)}</span></div></div>
+            <div class="detail-row"><div class="detail-label">Мастер:</div><div class="detail-value">${o.master}</div></div>
+            ${o.price ? `<div class="detail-row"><div class="detail-label">Стоимость:</div><div class="detail-value">${o.price} ₽</div></div>` : ''}
+            ${historyHtml ? `<div class="detail-row"><div class="detail-label">История:</div><div class="detail-value">${historyHtml}</div></div>` : ''}
+            <div class="detail-row"><div class="detail-label"></div><div class="detail-value">${actions}</div></div>
+        `;
+        document.getElementById('detailBlock').classList.remove('hidden');
+    }
+
+    function closeDetail() { document.getElementById('detailBlock').classList.add('hidden'); }
+
+    function updateStatus(id, newStatus) {
+        let o = orders.find(x => x.id === id);
+        if (o) {
+            o.status = newStatus;
+            if (newStatus === 'diagnostic' && o.master === '—') o.master = 'Дмитрий';
+            if (!o.history) o.history = [];
+            o.history.unshift({ date: new Date().toLocaleString(), status: `Статус изменен на ${getStatusText(newStatus)}` });
+            saveOrders(); updateStats(); renderTable(); closeDetail();
+            alert(`Статус заявки ${id} изменен на "${getStatusText(newStatus)}"`);
+        }
+    }
+
+    function completeDiag(id) {
+        let price = prompt('Введите стоимость ремонта (₽):', '2500');
+        if (price && !isNaN(price)) {
+            let o = orders.find(x => x.id === id);
+            if (o) {
+                o.price = parseInt(price);
+                o.diagnosticResult = 'Диагностика выполнена';
+                o.status = 'repair';
+                if (o.master === '—') o.master = 'Назначен';
+                if (!o.history) o.history = [];
+                o.history.unshift({ date: new Date().toLocaleString(), status: `Диагностика завершена, стоимость ${price} ₽` });
+                saveOrders(); updateStats(); renderTable(); closeDetail();
+                alert(`Ремонт согласован. Стоимость: ${price} ₽`);
+            }
+        }
+    }
+
+    function trackOrder() {
+        let num = document.getElementById('trackNumber').value.trim();
+        let o = orders.find(x => x.id === num);
+        let resultDiv = document.getElementById('trackResult');
+        if (!o) { resultDiv.innerHTML = '<div class="message error" style="display:block;">Заявка не найдена</div>'; return; }
+        let steps = ['new', 'diagnostic', 'repair', 'ready'];
+        let current = steps.indexOf(o.status);
+        let timeline = '';
+        steps.forEach((s, i) => {
+            let cls = '';
+            if (i < current) cls = 'completed';
+            else if (i === current) cls = 'active';
+            timeline += `<div class="step ${cls}">${getStatusText(s)}</div>`;
+        });
+        resultDiv.innerHTML = `<div class="card"><h3>Заявка ${o.id}</h3><div class="timeline">${timeline}</div><p><strong>Устройство:</strong> ${o.device}</p><p><strong>Проблема:</strong> ${o.problem}</p>${o.price ? `<p><strong>Стоимость:</strong> ${o.price} ₽</p>` : ''}</div>`;
+    }
+
+    function showPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(page).classList.add('active');
+        if (page === 'admin') { renderTable(); updateStats(); closeDetail(); }
+        if (page === 'tracking') document.getElementById('trackResult').innerHTML = '';
+    }
+
+    document.getElementById('orderForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let name = document.getElementById('clientName').value;
+        let phone = document.getElementById('clientPhone').value;
+        let agree = document.getElementById('agreeCheck').checked;
+        if (!name || !phone) { showMessage('orderMessage', 'Заполните имя и телефон', 'error'); return; }
+        if (!agree) { showMessage('orderMessage', 'Согласитесь на обработку данных', 'error'); return; }
+        let newId = 'SC-' + (Math.floor(Math.random() * 9000 + 1000));
+        let newOrder = { id: newId, date: new Date().toLocaleDateString(), name: name, phone: phone, device: document.getElementById('deviceType').value + ' ' + document.getElementById('deviceModel').value, problem: document.getElementById('problemDesc').value || 'Не указано', status: 'new', master: '—', price: null, history: [{ date: new Date().toLocaleString(), status: 'Заявка создана' }] };
+        orders.unshift(newOrder);
+        saveOrders();
+        showMessage('orderMessage', `✅ Заявка ${newId} создана! Сохраните номер для отслеживания.`, 'success');
+        document.getElementById('orderForm').reset();
+        setTimeout(() => showPage('home'), 2000);
+    });
+
+    function showMessage(elId, text, type) {
+        let el = document.getElementById(elId);
+        el.className = `message ${type}`;
+        el.innerText = text;
+        setTimeout(() => el.className = 'message', 3000);
+    }
+
+    document.getElementById('searchInput')?.addEventListener('input', () => renderTable());
+    document.getElementById('statusFilter')?.addEventListener('change', () => renderTable());
+
+    loadSaved();
+    window.showPage = showPage;
+    window.trackOrder = trackOrder;
+    window.updateStatus = updateStatus;
+    window.completeDiag = completeDiag;
+    window.closeDetail = closeDetail;
+    window.showDetail = showDetail;
+</script>
+</body>
+</html>
